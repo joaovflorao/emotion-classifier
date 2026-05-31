@@ -47,12 +47,14 @@ Disponível em:
 emotion-classifier/
 ├── datasets/        # Dataset e tokenizer
 ├── graphs/          # Gráficos das curvas de treinamento e matriz de confusão
+├── i18n/            # Modelo de identificação do idioma da frase 
 ├── api.py           # API para expor o modelo
 ├── baseline.py      # Comparação com regressão logística
 ├── data_prep.py     # Carregamento e tokenização do dataset
 ├── evaluate.py      # Métricas e matriz de confusão
 ├── model.py         # Arquitetura, treino e curvas de aprendizado
 ├── requirements.txt # Bibliotecas necessárias
+├── translation.py   # Pacotes de tradução
 └── test.py          # Teste de chamada na API
 ```
 
@@ -101,9 +103,18 @@ python3 baseline.py
 ```
 Treina uma regressão logística e compara com a rede neural. Gera `graphs/comparison.png`.
 
----
+### 6. Pacotes de tradução
+O modelo treinado possui apenas frases em inglês, por isso todas as chamadas devem
+ser realizadas com com esse padrão (contrato). No script `test.py` quando o idioma da frase é identificado 
+como português a mesma é traduzida para inglês antes de fazer a chamada para a API.
+Para que isso seja possível, é necessário instalar os pacotes de tradução da biblioteca `argostranslate`.  
 
-### 6. Subindo a API
+Para instalar os pacotes, é necessário executar o arquivo `translation.py`
+```bash
+python3 translation.py 
+```
+
+### 7. Subindo a API
 ```bash
 uvicorn api:app --reload
 ```
