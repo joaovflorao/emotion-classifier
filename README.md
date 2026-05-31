@@ -103,7 +103,20 @@ python3 baseline.py
 ```
 Treina uma regressão logística e compara com a rede neural. Gera `graphs/comparison.png`.
 
-### 6. Pacotes de tradução
+### 6. Identificação de idioma e tradução
+#### 6.1 Identificação de idioma
+Este projeto utiliza o modelo `lid.176.bin` para identificação automática do idioma das frases.
+
+Por conta do limite de tamanho de arquivos do GitHub, esse modelo não é armazenado no repositório 
+e deve ser baixado manualmente antes da execução da aplicação. Baixe o arquivo lid.176.bin em: 
+https://dl.fbaipublicfiles.com/fasttext/supervised-models/lid.176.bin
+
+Após o download, mova o arquivo para o diretório `i18n/`.
+
+**OBS:** A instalação deste modelo só é necessária para utilizar a identificação de idioma 
+do arquivo de teste da API `test.py`. Se não for utilizar essa funcionalidade, não é necessário baixar o modelo.
+
+#### 6.2 Tradução
 O modelo treinado possui apenas frases em inglês, por isso todas as chamadas devem
 ser realizadas com com esse padrão (contrato). No script `test.py` quando o idioma da frase é identificado 
 como português a mesma é traduzida para inglês antes de fazer a chamada para a API.
